@@ -1,6 +1,6 @@
 # Electric unicycle: from one sketch to a 3D product
 
-An interactive product website and AIPPD test case: sketch to 3D object, film, exploded view, assembly, production, toolpath, load tests, use, colors and review.
+An interactive product website and AIPPD test case: sketch to 3D object, timeline, film, exploded view, assembly, production, toolpath, load tests, use, colors and review.
 It is plain HTML, CSS and JavaScript. There is nothing to build or install.
 
 ## Put it on GitHub Pages
@@ -46,6 +46,8 @@ If you replace `media/sketch.jpg`, also update `SKETCH` in `js/bike.js`: it is t
 ## Where the content comes from
 
 - Shapes, assembly and production steps: the 3D design.
+- Timeline: the saved versions of the 3D Builds project, December 23 and 24, 2026, in Brussels time.
+- `media/editor.mp4`: real screen captures of the 3D Builds editor, crossfaded. To use your own recording, replace that file and `media/editor-poster.jpg`.
 - Figures and design decisions: the product documentation and the AIPPD case, December 2026.
 - `data/stress.bin`: simulated landing tests, thinned out for the web and scaled to the load case in the documentation.
 - The range calculator is a rough estimate made for this website. It is not in the documentation.

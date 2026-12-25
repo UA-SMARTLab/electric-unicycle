@@ -4,6 +4,7 @@ import { loadParts, Bike, makeScene, placeCamera, sketchView, SKETCH, ease, DEFA
 import { PROCESS, PARTS, MADE, METHODS, TESTS, PRESETS, SWATCHES } from './content.js';
 
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+if (calm) $('editor').autoplay = false;
 const fillTrack = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
 document.querySelectorAll('input[type=range]').forEach(r => { fillTrack(r); r.addEventListener('input', () => fillTrack(r)); });
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };

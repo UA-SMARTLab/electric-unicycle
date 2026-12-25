@@ -15,7 +15,7 @@
 </head>
 <body>
 <nav aria-label="Chapters"><div class="wrap">
-  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a>
+  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#made">Timeline</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a>
 </div></nav>
 
 <section id="top" class="grid">
@@ -45,13 +45,29 @@
   <div id="procText" aria-live="polite"><h3></h3><p></p></div>
 </div></section>
 
-<section id="film" class="grid"><div class="wrap">
-  <div class="head"><p class="mono">02. The film</p><h2>The whole story in half a minute</h2><p>From the drawing to every part, back together again, and into new colors.</p></div>
+<section id="made" class="grid"><div class="wrap">
+  <div class="head"><p class="mono">02. Made with Claude 3D Builds</p><h2>112 parts in just over an hour</h2><p>These times come from the versions saved in the 3D Builds project on December 23, 2026.</p></div>
+  <div class="stats"><div><b>2 min</b><span>from the first 3D files to a whole machine</span></div><div><b>27 min</b><span>to all 112 parts</span></div><div><b>1 h 4 min</b><span>to version 5, with a real tire size</span></div><div><b>5 versions</b><span>saved that evening</span></div></div>
+  <ol class="times"><li><time>17:52</time><h3>First 3D files</h3><p>Claude writes the first parts from the sketch.</p></li><li><time>17:54</time><h3>Version 1</h3><p>A whole machine in 3D: wheel, shell, handle and pedals.</p><b>36 parts</b></li><li><time>17:59</time><h3>Version 2</h3><p>Thicker axle. The axle, one-foot and pedal landing tests are added.</p><b>36 parts</b></li><li><time>18:05</time><h3>Version 3</h3><p>Side pods, front scoop and lamps move closer to the sketch.</p><b>41 parts</b></li><li><time>18:20</time><h3>Version 4</h3><p>A safety check finds a loose axle, a wrong rim size and a battery that did not fit. All reworked.</p><b>112 parts</b></li><li><time>18:56</time><h3>Version 5</h3><p>A real tire size replaces one that was too big for the fender.</p><b>112 parts</b></li></ol>
+  <p class="note">The clock starts at the first saved 3D files. Time spent on the sketch and the request before that was not recorded, and the times include waiting. The next morning, small edits by hand and one fix by Claude took another 19 minutes, from 08:49 to 09:08. The documentation, film and this website came later.</p>
+  <div class="split screens">
+    <figure><video id="editor" controls playsinline muted loop autoplay preload="metadata" poster="media/editor-poster.jpg"><source src="media/editor.mp4" type="video/mp4">Your browser cannot play this clip.</video><figcaption>The 3D Builds editor, in a series of screen captures.</figcaption></figure>
+    <div><h3>Every part stays editable</h3><p>The parts list shows each part with its material, weight and the steps that shaped it. Click a part to change it by hand, or ask Claude to. One slider pulls the whole machine apart.</p><p>The tabs along the top hold the assembly plan and the landing tests. You can play the plan yourself under <a href="#build">Assembly</a>.</p></div>
+  </div>
+  <div class="pair">
+    <figure><img src="media/test-axle.webp" width="1200" height="750" loading="lazy" alt="Stress on the motor shaft, highest at 188 MPa where the axle leaves the bearing. Safety factor 2.2."><figcaption><b>Axle landing.</b> 2,500 N on the motor shaft, factor 2.2.</figcaption></figure>
+    <figure><img src="media/test-frame.webp" width="1200" height="750" loading="lazy" alt="Stress on the side frame, highest at 250 MPa beside the axle. Safety factor 2.0."><figcaption><b>One-foot landing.</b> A 100 kg rider on one side frame, at 2.5 times their weight, factor 2.0.</figcaption></figure>
+  </div>
+  <p class="note">Result figures from the product documentation. These are computer estimates: no physical part has been tested. Try the loads yourself under <a href="#tests">Tests</a>.</p>
+</div></section>
+
+<section id="film"><div class="wrap">
+  <div class="head"><p class="mono">03. The film</p><h2>The whole story in half a minute</h2><p>From the drawing to every part, back together again, and into new colors.</p></div>
   <video id="movie" controls playsinline muted loop preload="metadata" poster="media/film-poster.jpg"><source src="media/film.mp4" type="video/mp4">Your browser cannot play this film.</video>
 </div></section>
 
 <section id="anatomy" class="grid"><div class="wrap">
-  <div class="head"><p class="mono">03. Inside</p><h2>Pull it apart</h2><p>Slide it open, then tap any part to see what it does, what it is made of and what it weighs.</p></div>
+  <div class="head"><p class="mono">04. Inside</p><h2>Pull it apart</h2><p>Slide it open, then tap any part to see what it does, what it is made of and what it weighs.</p></div>
   <div class="anat"><div class="stage" id="vAnatomy"><span class="hint">Drag to turn, tap a part</span></div>
     <div id="card" hidden><button class="x" id="cardX" aria-label="Close">×</button><h3></h3><p></p><dl class="kv"></dl></div></div>
   <div class="bar"><label class="f" for="explode">Exploded view <span id="explodeOut"></span><input type="range" id="explode" min="0" max="1" step="0.005" value="0.85"></label>
@@ -60,7 +76,7 @@
 </div></section>
 
 <section id="build"><div class="wrap">
-  <div class="head"><p class="mono">04. Assembly</p><h2>Put it together</h2><p>Twenty-one steps, from the bare motor to the last grip pad. Play them all, or go one at a time.</p></div>
+  <div class="head"><p class="mono">05. Assembly</p><h2>Put it together</h2><p>Twenty-one steps, from the bare motor to the last grip pad. Play them all, or go one at a time.</p></div>
   <div class="split">
     <div><div class="stage grid box" id="vBuild"><span class="hint">Drag to turn it</span></div><ol id="bDots"></ol></div>
     <div><div id="bText" aria-live="polite"><div id="bCount" class="mono"></div><h3></h3><p></p></div>
@@ -70,7 +86,7 @@
 </div></section>
 
 <section id="make" class="grid"><div class="wrap">
-  <div class="head"><p class="mono">05. Production</p><h2>Each part gets a material and a process</h2><p>Eighteen parts are made for this machine. Pick one to watch the process that shapes it. The motor core, tire, bearings, lamps, controller and cells are bought in.</p></div>
+  <div class="head"><p class="mono">06. Production</p><h2>Each part gets a material and a process</h2><p>Eighteen parts are made for this machine. Pick one to watch the process that shapes it. The motor core, tire, bearings, lamps, controller and cells are bought in.</p></div>
   <div class="pick" id="mPick"></div>
   <div class="split">
     <div class="stage box" id="vMake"><span class="hint">Drag to turn it</span></div>
@@ -79,7 +95,7 @@
 </div></section>
 
 <section id="cam"><div class="wrap">
-  <div class="head"><p class="mono">06. CAD to CAM</p><h2>From CAD file to a first toolpath</h2><p>For one side frame, Claude also wrote the G-code for the first roughing step on a milling machine. It has not run on a machine: clamping, feeds and the remaining setups are still a machinist’s job.</p></div>
+  <div class="head"><p class="mono">07. CAD to CAM</p><h2>From CAD file to a first toolpath</h2><p>For one side frame, Claude also wrote the G-code for the first roughing step on a milling machine. It has not run on a machine: clamping, feeds and the remaining setups are still a machinist’s job.</p></div>
   <div class="split">
     <div><img src="media/toolpath.webp" alt="The side frame inside a stack of blue milling passes" loading="lazy">
       <div class="stats"><div><b>22 levels</b><span>cut with a 16 mm end mill</span></div><div><b>477 m</b><span>of cutting path</span></div><div><b>0 gouges</b><span>in a simulation of the material removal</span></div></div></div>
@@ -90,7 +106,7 @@
 </div></section>
 
 <section id="tests" class="grid"><div class="wrap">
-  <div class="head"><p class="mono">07. Tests</p><h2>Load it until it gives</h2><p>The load case is a 100 kg rider landing on one pedal at 2.5 times their weight. Raise the load, swap the material, and watch where the metal works hardest.</p></div>
+  <div class="head"><p class="mono">08. Tests</p><h2>Load it until it gives</h2><p>The load case is a 100 kg rider landing on one pedal at 2.5 times their weight. Raise the load, swap the material, and watch where the metal works hardest.</p></div>
   <div class="pick" id="tPick"></div>
   <div class="split">
     <div class="stage box" id="vTest"><span class="hint">Drag to turn it</span></div>
@@ -118,7 +134,7 @@
 
 <section id="use"><div class="wrap"><div class="split">
   <div class="stage" id="vUse"><span class="hint">Drag to turn it</span></div>
-  <div class="panel"><p class="mono">08. In use</p><h2>Ride it, fold it, carry it</h2><p>It is designed for short city trips. The pedals fold up against the body, and the opening in the top is the carrying handle.</p>
+  <div class="panel"><p class="mono">09. In use</p><h2>Ride it, fold it, carry it</h2><p>It is designed for short city trips. The pedals fold up against the body, and the opening in the top is the carrying handle.</p>
     <div class="row"><button class="btn line" id="uRoll" aria-pressed="true">Roll</button><button class="btn line" id="uFold" aria-pressed="false">Fold pedals</button><button class="btn line" id="uLight" aria-pressed="false">Lights</button></div>
     <label class="f" for="speed">Speed <span id="speedOut"></span><input type="range" id="speed" min="6" max="25" step="1" value="18"></label>
     <label class="f" for="rider">Rider <span id="riderOut"></span><input type="range" id="rider" min="40" max="100" step="1" value="75"></label>
@@ -130,7 +146,7 @@
 
 <section id="color" class="grid"><div class="wrap"><div class="split">
   <div class="stage" id="vColor"><span class="hint">Drag to turn it</span></div>
-  <div><div class="head" style="margin-bottom:18px"><p class="mono">09. Colors</p><h2>Make it yours</h2><p>Your colors follow you through the whole page.</p></div>
+  <div><div class="head" style="margin-bottom:18px"><p class="mono">10. Colors</p><h2>Make it yours</h2><p>Your colors follow you through the whole page.</p></div>
     <div class="row" id="presets" style="margin-bottom:20px;gap:6px"></div>
     <div id="swatches"></div>
     <div class="row"><button class="btn" id="copyLook">Copy link to this look</button><button class="btn line" id="savePic">Save a picture</button></div>
@@ -138,7 +154,7 @@
 </div></div></section>
 
 <section id="review"><div class="wrap">
-  <div class="head"><p class="mono">10. Review</p><h2>The engineer stays in charge</h2><p>A check of the body shell for injection molding shows that it is not ready yet.</p></div>
+  <div class="head"><p class="mono">11. Review</p><h2>The engineer stays in charge</h2><p>A check of the body shell for injection molding shows that it is not ready yet.</p></div>
   <div class="split"><img src="media/shell-check.webp" alt="Inside of a shell half, with undercuts marked in red" loading="lazy">
     <div class="stats"><div><b>1.7 mm</b><span>wall at the thinnest spot, against a specified 3.5 mm</span></div><div><b>Undercuts</b><span>marked in red, lock the part in a two-part mold</span></div><div><b>0° draft</b><span>on many walls, so the part may stick</span></div></div></div>
   <p class="black"><b>This is a concept, not a rideable product.</b> No part has been built. Balance, impact, fatigue, heat and battery safety are all untested. Please don’t build one to ride from this page.</p>
