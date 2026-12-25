@@ -47,12 +47,12 @@ If you replace `media/sketch.jpg`, also update `SKETCH` in `js/bike.js`: it is t
 ## Where the content comes from
 
 - Shapes, assembly and production steps: the 3D design.
-- Timeline: the saved versions of the 3D Builds project, December 23 and 24, 2026, in Brussels time.
+- Timeline: the saved versions of the 3D Builds project, in Brussels time.
 - `media/editor.mp4`: a cut of real screen recordings of the 3D Builds project. If you replace it, also replace `media/editor-poster.jpg` and set the start time of each step (`data-t`, in seconds) in `index.html`.
 - `media/city-film.mp4`: the concept film, a visualization, compressed for the web.
-- Figures and design decisions: the product documentation and the AIPPD case, December 2026.
+- Figures and design decisions: the product documentation and the AIPPD case.
 - `data/stress.bin`: simulated landing tests, thinned out for the web and scaled to the load case in the documentation.
-- Power and electronics: wire sizes, fuses and layout come from the product documentation. Components were picked for this site from makers' data in December 2026. An electrical engineer has not checked them.
+- Power and electronics: wire sizes, fuses and layout come from the product documentation. Components were picked for this site from makers' data. An electrical engineer has not checked them.
 - The range calculator is a rough estimate made for this website. It is not in the documentation.
 
 This is a concept. No machine has been built or approved for riding.
