@@ -47,7 +47,7 @@ If you replace `media/sketch.jpg`, also update `SKETCH` in `js/bike.js`: it is t
 
 - Shapes, assembly and production steps: the 3D design.
 - Timeline: the saved versions of the 3D Builds project, December 23 and 24, 2026, in Brussels time.
-- `media/editor.mp4`: real screen captures of the 3D Builds editor, crossfaded. To use your own recording, replace that file and `media/editor-poster.jpg`.
+- `media/editor.mp4`: a cut of real screen recordings of the 3D Builds project. If you replace it, also replace `media/editor-poster.jpg` and set the start time of each step (`data-t`, in seconds) in `index.html`.
 - Figures and design decisions: the product documentation and the AIPPD case, December 2026.
 - `data/stress.bin`: simulated landing tests, thinned out for the web and scaled to the load case in the documentation.
 - The range calculator is a rough estimate made for this website. It is not in the documentation.

@@ -4,7 +4,16 @@ import { loadParts, Bike, makeScene, placeCamera, sketchView, SKETCH, ease, DEFA
 import { PROCESS, PARTS, MADE, METHODS, TESTS, PRESETS, SWATCHES } from './content.js';
 
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
-if (calm) $('editor').autoplay = false;
+{ // the editor recording and its list of steps
+  const v = $('editor'), steps = [...$('chap').querySelectorAll('button')]; if (calm) { v.autoplay = false; v.pause(); }
+  const mark = () => { let now = steps[0]; steps.forEach(b => { if (v.currentTime >= b.dataset.t - .05) now = b; }); steps.forEach(b => b === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); };
+  const go = s => { v.currentTime = s; mark(); v.play().catch(() => {}); };
+  steps.forEach(b => b.onclick = async () => { const s = +b.dataset.t + .02;
+    const landed = new Promise(r => v.addEventListener('seeked', r, { once: true })); go(s); await landed;
+    if (Math.abs(v.currentTime - s) > 1 && !v.src) { // this host cannot send part of a file, so load it whole, once
+      v.src = URL.createObjectURL(await (await fetch('media/editor.mp4')).blob()); await new Promise(r => v.addEventListener('loadedmetadata', r, { once: true })); go(s); } });
+  ['timeupdate', 'seeked'].forEach(e => v.addEventListener(e, mark)); mark();
+}
 const fillTrack = r => r.style.setProperty('--v', (r.value - r.min) / (r.max - r.min) * 100 + '%');
 document.querySelectorAll('input[type=range]').forEach(r => { fillTrack(r); r.addEventListener('input', () => fillTrack(r)); });
 const el = (tag, props = {}, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
