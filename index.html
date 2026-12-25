@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>From one sketch to a 3D product</title>
+<meta name="claude:search" content="Interactive product website and AIPPD test case for a concept electric unicycle. Follow it from one sketch to a full 3D object, watch a film, open an exploded view, step through assembly and production, load-test parts on stress maps, estimate range and choose colors. Blue and white drafting-grid pages around a live 3D model.">
+<meta name="description" content="An electric unicycle concept, from one sketch to a full 3D product. Take it apart, build it, test it and choose its colors.">
+<meta property="og:title" content="From one sketch to a 3D product">
+<meta property="og:description" content="An electric unicycle concept you can take apart, build, test and color yourself.">
+<meta property="og:image" content="media/share.jpg">
+<link rel="icon" href="media/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/addons/"}}</script>
+</head>
+<body>
+<nav aria-label="Chapters"><div class="wrap">
+  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a>
+</div></nav>
+
+<section id="top" class="grid">
+  <div class="wrap">
+    <div class="copy">
+      <p class="mono">AIPPD test case</p>
+      <h1><em>Electric unicycle</em>From one sketch to a full 3D product</h1>
+      <p>One wheel with the motor inside, a battery in each side, and pedals that fold up to carry it. See how it was designed, then take it apart yourself.</p>
+      <div class="row"><a class="btn" href="#process">Start with the sketch</a><a class="btn line" href="#color">Choose your colors</a></div>
+    </div>
+    <div class="stage" id="vHero" role="img" aria-label="A blue line drawing of the electric unicycle turns into the finished orange product"><span class="hint">Drag to turn it</span></div>
+  </div>
+  <div class="wrap"><div class="stats">
+    <div><b>112</b><span>parts modeled</span></div>
+    <div><b>497 mm</b><span>high, at full size</span></div>
+    <div><b>394 mm</b><span>wheel</span></div>
+    <div><b>400 Wh</b><span>in two battery packs</span></div>
+    <div><b>21.5 kg</b><span>modeled, without wiring</span></div>
+  </div></div>
+</section>
+
+<section id="process"><div class="wrap">
+  <div class="head"><p class="mono">01. Sketch to object</p><h2>It starts with one drawing</h2><p>Drag the slider. Each stage wipes across the one before it. Once you are past the sketch, drag the picture to turn it.</p></div>
+  <div class="stage box" id="vProcess"><img id="photo" src="media/sketch.jpg" alt="The original digital sketch: the orange unicycle, a rider’s legs beside it, and the folding pedals seen from the front"><div id="wipe"></div></div>
+  <input type="range" id="proc" min="0" max="4" step="0.01" value="0" aria-label="Design stage">
+  <div class="steps5" id="procTabs"></div>
+  <div id="procText" aria-live="polite"><h3></h3><p></p></div>
+</div></section>
+
+<section id="film" class="grid"><div class="wrap">
+  <div class="head"><p class="mono">02. The film</p><h2>The whole story in half a minute</h2><p>From the drawing to every part, back together again, and into new colors.</p></div>
+  <video id="movie" controls playsinline muted loop preload="metadata" poster="media/film-poster.jpg"><source src="media/film.mp4" type="video/mp4">Your browser cannot play this film.</video>
+</div></section>
+
+<section id="anatomy" class="grid"><div class="wrap">
+  <div class="head"><p class="mono">03. Inside</p><h2>Pull it apart</h2><p>Slide it open, then tap any part to see what it does, what it is made of and what it weighs.</p></div>
+  <div class="anat"><div class="stage" id="vAnatomy"><span class="hint">Drag to turn, tap a part</span></div>
+    <div id="card" hidden><button class="x" id="cardX" aria-label="Close">×</button><h3></h3><p></p><dl class="kv"></dl></div></div>
+  <div class="bar"><label class="f" for="explode">Exploded view <span id="explodeOut"></span><input type="range" id="explode" min="0" max="1" step="0.005" value="0.85"></label>
+    <button class="btn line" id="xray" aria-pressed="false">See through the shell</button></div>
+  <div class="parts" id="partList"></div>
+</div></section>
+
+<section id="build"><div class="wrap">
+  <div class="head"><p class="mono">04. Assembly</p><h2>Put it together</h2><p>Twenty-one steps, from the bare motor to the last grip pad. Play them all, or go one at a time.</p></div>
+  <div class="split">
+    <div><div class="stage grid box" id="vBuild"><span class="hint">Drag to turn it</span></div><ol id="bDots"></ol></div>
+    <div><div id="bText" aria-live="polite"><div id="bCount" class="mono"></div><h3></h3><p></p></div>
+      <div class="row"><button class="btn line" id="bPrev">Back</button><button class="btn" id="bNext">Next</button><button class="btn line" id="bPlay" aria-pressed="false">Play all</button></div></div>
+  </div>
+  <p class="note"><b>Want one to stand on a shelf?</b> The same parts can be 3D printed as a full-size display model, with an empty tire, no motor and no battery. It is for show only: nobody should stand on it.</p>
+</div></section>
+
+<section id="make" class="grid"><div class="wrap">
+  <div class="head"><p class="mono">05. Production</p><h2>Each part gets a material and a process</h2><p>Eighteen parts are made for this machine. Pick one to watch the process that shapes it. The motor core, tire, bearings, lamps, controller and cells are bought in.</p></div>
+  <div class="pick" id="mPick"></div>
+  <div class="split">
+    <div class="stage box" id="vMake"><span class="hint">Drag to turn it</span></div>
+    <div><h3 id="mName"></h3><p id="mMeta"></p><ol id="mSteps"></ol></div>
+  </div>
+</div></section>
+
+<section id="cam"><div class="wrap">
+  <div class="head"><p class="mono">06. CAD to CAM</p><h2>From CAD file to a first toolpath</h2><p>For one side frame, Claude also wrote the G-code for the first roughing step on a milling machine. It has not run on a machine: clamping, feeds and the remaining setups are still a machinist’s job.</p></div>
+  <div class="split">
+    <div><img src="media/toolpath.webp" alt="The side frame inside a stack of blue milling passes" loading="lazy">
+      <div class="stats"><div><b>22 levels</b><span>cut with a 16 mm end mill</span></div><div><b>477 m</b><span>of cutting path</span></div><div><b>0 gouges</b><span>in a simulation of the material removal</span></div></div></div>
+    <div class="chips"><h3>The model asks the expensive questions early</h3>
+      <div class="block"><div><span>11.7 kg block</span><i></i><span>1.0 kg part</span></div><div><div class="huge">91%</div><p>of the aluminum block ends up as chips if the side frame is milled from solid.</p></div></div>
+      <p>You can see that before anyone orders material. Forging the frame, or splitting it into two parts, is still an easy change at this point.</p></div>
+  </div>
+</div></section>
+
+<section id="tests" class="grid"><div class="wrap">
+  <div class="head"><p class="mono">07. Tests</p><h2>Load it until it gives</h2><p>The load case is a 100 kg rider landing on one pedal at 2.5 times their weight. Raise the load, swap the material, and watch where the metal works hardest.</p></div>
+  <div class="pick" id="tPick"></div>
+  <div class="split">
+    <div class="stage box" id="vTest"><span class="hint">Drag to turn it</span></div>
+    <div>
+      <p id="tAbout"></p>
+      <div id="tAlt"></div>
+      <label class="f" for="load" style="margin-top:12px">Load <span id="loadOut"></span><input type="range" id="load" min="0" max="3" step="0.01" value="1"></label>
+      <div class="nums"><div><b id="tSf"></b><span>safety factor, target 1.5</span></div><div><b id="tStress"></b><span>highest stress</span></div><div><b id="tMove"></b><span>most movement</span></div><div><b id="tYield"></b><span>where it bends for good</span></div></div>
+      <p id="verdict" aria-live="polite"></p>
+      <div class="ramp"></div><div><span>No stress</span><span>Below target</span></div>
+      <label class="chk"><input type="checkbox" id="tGhost">Show where it sits on the machine</label>
+    </div>
+  </div>
+  <details><summary>How to read these results</summary>
+    <p>A finite-element simulation worked out each part on its own, with rigid supports, so real margins can be lower. The slider scales that answer in proportion, which holds only until the metal starts to yield. Factors for the other materials are scaled by yield strength.</p>
+    <p>Movement is drawn much larger than it is. Repeated loading, impact, bolts, hinge pins, heat, water and battery fire are not tested, and no physical part has been tested at all.</p>
+  </details>
+  <div class="cards">
+    <div><p class="mono">Axle</p><div class="from"><s>25 mm</s> 30 mm</div><p>The thinner axle reached a factor of only 1.39 in the landing estimate. The thicker one reaches 2.2.</p></div>
+    <div><p class="mono">Tire</p><div class="from"><s>433 mm</s> 394 mm</div><p>The first tire could have rubbed inside the shell. A real 70/100-10 size now sets the wheel.</p></div>
+    <div><p class="mono">Axle nuts</p><div class="from">Spacers added</div><p>A review showed the first nuts clamped nothing, so the frames could have worked loose.</p></div>
+    <div><p class="mono">Controller</p><div class="from">Moved and shielded</div><p>It first hung above the spinning tire. Now it sits on a bracket behind a closed inner fender.</p></div>
+  </div>
+</div></section>
+
+<section id="use"><div class="wrap"><div class="split">
+  <div class="stage" id="vUse"><span class="hint">Drag to turn it</span></div>
+  <div class="panel"><p class="mono">08. In use</p><h2>Ride it, fold it, carry it</h2><p>It is designed for short city trips. The pedals fold up against the body, and the opening in the top is the carrying handle.</p>
+    <div class="row"><button class="btn line" id="uRoll" aria-pressed="true">Roll</button><button class="btn line" id="uFold" aria-pressed="false">Fold pedals</button><button class="btn line" id="uLight" aria-pressed="false">Lights</button></div>
+    <label class="f" for="speed">Speed <span id="speedOut"></span><input type="range" id="speed" min="6" max="25" step="1" value="18"></label>
+    <label class="f" for="rider">Rider <span id="riderOut"></span><input type="range" id="rider" min="40" max="100" step="1" value="75"></label>
+    <div><div class="huge" id="range"></div><p>rough range on one charge, on a flat road at steady speed</p></div>
+    <details style="margin:0"><summary>How this is worked out</summary><p>Rolling resistance 0.02, drag area 0.6 m², 75% drive efficiency, 15 W for electronics, and 85% of 400 Wh used. Hills, wind, cold and stops all shorten it. The motor and cells are not chosen yet, so this shows the order of size, not a specification.</p></details>
+  </div></div>
+  <figure><img src="media/riding.jpg" alt="A rider in a helmet stands on the unicycle on a city street at dusk" loading="lazy"><figcaption>Intended use in the city. The riding scene is an illustration, not evidence that the machine balances.</figcaption></figure>
+</div></section>
+
+<section id="color" class="grid"><div class="wrap"><div class="split">
+  <div class="stage" id="vColor"><span class="hint">Drag to turn it</span></div>
+  <div><div class="head" style="margin-bottom:18px"><p class="mono">09. Colors</p><h2>Make it yours</h2><p>Your colors follow you through the whole page.</p></div>
+    <div class="row" id="presets" style="margin-bottom:20px;gap:6px"></div>
+    <div id="swatches"></div>
+    <div class="row"><button class="btn" id="copyLook">Copy link to this look</button><button class="btn line" id="savePic">Save a picture</button></div>
+    <p id="said" aria-live="polite"></p></div>
+</div></div></section>
+
+<section id="review"><div class="wrap">
+  <div class="head"><p class="mono">10. Review</p><h2>The engineer stays in charge</h2><p>A check of the body shell for injection molding shows that it is not ready yet.</p></div>
+  <div class="split"><img src="media/shell-check.webp" alt="Inside of a shell half, with undercuts marked in red" loading="lazy">
+    <div class="stats"><div><b>1.7 mm</b><span>wall at the thinnest spot, against a specified 3.5 mm</span></div><div><b>Undercuts</b><span>marked in red, lock the part in a two-part mold</span></div><div><b>0° draft</b><span>on many walls, so the part may stick</span></div></div></div>
+  <p class="black"><b>This is a concept, not a rideable product.</b> No part has been built. Balance, impact, fatigue, heat and battery safety are all untested. Please don’t build one to ride from this page.</p>
+  <div class="open">
+    <div><b>Balance and braking</b><p>A sudden cut-out throws the rider.</p><p>Needs a control system with backup, proven on a test rig.</p></div>
+    <div><b>Motor power</b><p>The core shrank to fit the tire, and the battery may limit power to about 1.1 kW.</p><p>Needs a motor supplier’s specification and a bench test.</p></div>
+    <div><b>Battery safety</b><p>The side pods can hit the ground in a fall.</p><p>Needs a certified pack, plus drop and fire tests.</p></div>
+    <div><b>Rules for road use</b><p>They decide where, and at what speed, it may be ridden.</p><p>Needs a legal check for each target country.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><h2>Try it with your next sketch</h2><p style="margin-top:14px">Next workshop: from sketch to render to 3D, 15 February 2027, UGent campus Kortrijk.</p><a class="btn" href="https://www.aippd.be">Learn it hands-on at aippd.be</a></div>
+  <div><p>AIPPD, AI powered product design. A TETRA project of UGent and UAntwerpen, supported by VLAIO and the Flanders AI Research Program.</p>
+  <p>The concept was developed with Claude 3D Builds.</p><p><a href="#top">Back to the top</a></p></div>
+</div></footer>
+<canvas id="gl" aria-hidden="true"></canvas>
+<noscript><p id="nogl">The 3D views need JavaScript. The film and the text work without it.</p></noscript>
+<script type="module" src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!doctype html><meta charset="utf-8"><title>Film</title>
+<!-- Draws the product film frame by frame. tools/render-film.py records it. -->
+<style>@font-face{font-family:SG;src:url(../fonts/space-grotesk.woff2);font-weight:300 700}@font-face{font-family:PM;src:url(../fonts/plex-mono.woff2)}body{margin:0}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"../vendor/three.module.min.js","three/addons/":"../vendor/addons/"}}</script>
+<canvas id="out"></canvas>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { loadParts, Bike, makeScene, placeCamera, sketchView, SKETCH, ease } from '../js/bike.js';
+import { PRESETS } from '../js/content.js';
+const W = 1920, H = 1080, out = document.getElementById('out'); out.width = W; out.height = H; const x = out.getContext('2d');
+const gl = document.createElement('canvas'), r = new THREE.WebGLRenderer({ canvas: gl, antialias: true, alpha: true, preserveDrawingBuffer: true });
+r.setSize(W, H, false); r.setScissorTest(true); r.toneMapping = THREE.NeutralToneMapping; r.setClearColor(0, 0);
+const env = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), .04).texture, scene = makeScene(r, env), shadow = scene.userData.shadow;
+const bike = new Bike(await loadParts('../data/')); scene.add(bike.root); const cam = new THREE.PerspectiveCamera(28, W / H, .1, 200);
+const S = (await fetch('../data/story.json').then(q => q.json())).steps;
+await Promise.all([document.fonts.load('700 60px SG'), document.fonts.load('500 30px PM')]);
+const photo = new Image(); photo.src = '../media/sketch.jpg'; await photo.decode(); const PS = Math.max(W / SKETCH.w, H / SKETCH.h);
+const mix = (a, b, t) => a + (b - a) * t, INK = '#10151c', BLUE = '#1b5cf5';
+// [start, stage, caption, background]
+const wipes = [[0, 'photo', 'It starts with one sketch', ''], [3.4, 'blocks', 'Set the big sizes', 'grid'], [6.2, 'clay', 'Model every surface', 'grid'], [9.2, 'xray', 'Give everything a place', 'grid'], [12.6, 'final', 'Finish the product', 'grid']];
+const T_EX = 15.2, T_AS = 21, T_CO = 30.4; window.DURATION = 37.5;
+function ground(x0, x1, bg) { // AIPPD drafting grid
+  x.fillStyle = bg === 'grid' ? '#f4f6f8' : bg; x.fillRect(x0, 0, x1 - x0, H); if (bg !== 'grid') return;
+  x.fillStyle = 'rgba(16,21,28,.1)'; for (let i = 12; i < W; i += 78) if (i >= x0 && i < x1) x.fillRect(i, 0, 1.5, H); for (let i = 40; i < H; i += 78) x.fillRect(x0, i, x1 - x0, 1.5);
+}
+function draw(x0, x1, pose, bg, view) { // one vertical band of the frame
+  if (x1 - x0 < 1) return; ground(x0, x1, bg);
+  r.setViewport(0, 0, W, H); r.setScissor(x0, 0, x1 - x0, H); r.clear(); bike.pose(pose); placeCamera(cam, view, W / H); r.render(scene, cam); x.drawImage(gl, x0, 0, x1 - x0, H, x0, 0, x1 - x0, H);
+}
+function words(text, a = 1, col = INK, y = H - 96) { // caption block, bottom left
+  if (a <= 0) return; x.globalAlpha = Math.min(1, a); x.font = '600 52px SG'; const w = x.measureText(text).width; x.fillStyle = col; x.fillRect(96, y - 62, w + 52, 88); x.fillStyle = '#fff'; x.fillText(text, 122, y); x.globalAlpha = 1;
+}
+const fade = (t, a, b) => Math.min((t - a) / .3, (b - t) / .25);
+window.renderAt = t => {
+  const v = { yaw: -.85 + Math.max(0, t - 6.2) * .02, pitch: .14, dist: 11.4, target: [0, 2.42, 0], sx: .1 }; shadow.scale.set(1, 1, 1);
+  if (t < T_EX) {
+    let i = wipes.length - 1; while (i && t < wipes[i][0]) i--;
+    const [t0, style, text, bg] = wipes[i], f = i ? ease((t - t0) / 1.2) : 1, cut = Math.round(W * (1 - f)), see = sketchView(v, 1 - ease((t - 5.6) / 2.6), W, H, PS);
+    const band = (a, b, k) => { if (b - a < 1) return; if (!k) { x.save(); x.beginPath(); x.rect(a, 0, b - a, H); x.clip(); x.drawImage(photo, 0, (H - SKETCH.h * PS) / 2, SKETCH.w * PS, SKETCH.h * PS); x.restore(); } else { shadow.visible = wipes[k][1] === 'final'; draw(a, b, { style: wipes[k][1] }, wipes[k][3], see); } };
+    if (i && cut > 0) band(0, cut, i - 1); band(cut, W, i);
+    if (i && f > 0 && f < 1) { x.fillStyle = BLUE; x.fillRect(cut - 3, 0, 6, H); }
+    words(text, fade(t, t0 + (i ? .5 : .4), i < 4 ? wipes[i + 1][0] : T_EX), i === 4 ? BLUE : INK);
+  } else if (t < T_AS) {
+    shadow.visible = true; const u = t - T_EX, e = ease(u / 1.9) * (1 - ease((u - 4.9) / .85)); v.yaw = mix(v.yaw, -.72, ease(u / 5.6)); v.pitch = mix(.14, .27, e); v.dist = 11.4 + 8.4 * e; v.target[1] = 2.42 + .3 * e; v.sx = .1 - .07 * e; shadow.scale.set(1 + e * 1.6, 1, 1);
+    draw(0, W, { explode: e }, 'grid', v); words('112 parts, all in place', fade(t, T_EX + .8, T_AS - .5));
+  } else if (t < T_CO) {
+    shadow.visible = true; const u = t - T_AS, per = .4, on = new Set(), move = new Map(); let n = 0;
+    if (u < .35) { draw(0, W, {}, 'grid', { ...v, yaw: -.72 }); x.globalAlpha = ease(u / .35); ground(0, W, 'grid'); x.globalAlpha = 1; }
+    else { S.forEach((s, i) => { const M = s.moves; M.forEach((m, j) => { const q = (u - .35 - i * per - j * per / M.length * .8) / .55; if (q < 0) return; n = Math.max(n, i + 1); const k = 1 - ease(q); m.p.forEach(p => { on.add(p); move.set(p, m.d.map(d => d * 330 * k)); }); }); });
+      shadow.visible = n > 4; draw(0, W, { only: p => on.has(p), move }, 'grid', { yaw: .62 + u * .035, pitch: .2, dist: mix(8.4, 11.4, ease(u / 6)), target: [0, mix(2.05, 2.42, ease(u / 6)), 0], sx: .1 }); }
+    if (n) { const s = Math.min(21, n); words(`Assembly, step ${s} of 21`, fade(t, T_AS + .3, T_CO), BLUE); }
+  } else {
+    shadow.visible = true; const u = t - T_CO, list = [0, 4, 5, 1, 0], bgs = ['grid', '#ffffff', 'grid', '#ffffff', 'grid'], k = Math.min(4, Math.floor(u / .95)), look = i => { const p = PRESETS[list[i]]; bike.setLook({ shell: p[1], accent: p[2], trim: p[3], metal: p[4] }); };
+    const f = ease((u - k * .95) / .45), cut = k ? Math.round(W * (1 - f)) : 0, w = { yaw: .95 + u * .06, pitch: .18, dist: 11.4, target: [0, 2.42, 0], sx: .1 };
+    if (k && cut > 0) { look(k - 1); draw(0, cut, {}, bgs[k - 1], w); } look(k); draw(cut, W, {}, bgs[k], w);
+    if (u < 4.3) words('In your colors', fade(t, T_CO + .2, T_CO + 4.2)); else { const a = (u - 4.4) / .4; words('Electric unicycle', a, BLUE, H - 184); words('A concept from one sketch', a); if (a > 0) { x.globalAlpha = Math.min(1, a); x.fillStyle = BLUE; x.font = '500 30px PM'; x.fillText('AIPPD  /  AIPPD.BE', 98, 120); x.globalAlpha = 1; } }
+  }
+};
+document.title = 'ready';
+</script>

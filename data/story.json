@@ -1,0 +1,1152 @@
+{
+ "steps": [
+  {
+   "title": "Slide the drum over the stator",
+   "note": "The magnets pull hard, so lower the stator in with a jig and keep fingers clear.\nFeed the motor cable out through the shaft first.",
+   "moves": [
+    {
+     "p": [
+      "stator"
+     ],
+     "d": [
+      0,
+      0,
+      1
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "hub"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Screw on the side plate",
+   "note": "Ten M4 screws, tightened crosswise, with threadlocker.",
+   "moves": [
+    {
+     "p": [
+      "hub_plate"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "hub_screws"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Press in both bearings",
+   "note": "Push until each inner ring meets the shaft's shoulder.\nThe drum should then spin freely.",
+   "moves": [
+    {
+     "p": [
+      "bearing_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "press"
+    },
+    {
+     "p": [
+      "bearing_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "press"
+    }
+   ]
+  },
+  {
+   "title": "Fit the valve and the tire",
+   "note": "Use only a 70/100-10 tubeless tire, load index 41 or more (145 kg).\nSeat both beads past the humps, and stay within the pressure printed on the tire.",
+   "moves": [
+    {
+     "p": [
+      "valve"
+     ],
+     "d": [
+      0.86,
+      0,
+      0.51
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "tire"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Set the inner fender over the tire",
+   "note": "",
+   "moves": [
+    {
+     "p": [
+      "fender"
+     ],
+     "d": [
+      0,
+      0,
+      1
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Slide on the spacers and side frames",
+   "note": "Turn the shaft so that its flats match the slots.\nEach frame should close hard on its spacer, with no gap.",
+   "moves": [
+    {
+     "p": [
+      "spacer_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "spacer_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "frame_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "frame_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Bolt the fender to the frames",
+   "note": "",
+   "moves": [
+    {
+     "p": [
+      "fender_screw_r_back",
+      "fender_screw_r_front"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    },
+    {
+     "p": [
+      "fender_screw_l_back",
+      "fender_screw_l_front"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Clamp the axle nuts and bend the tabs",
+   "note": "Tighten both to 180 N·m, or the motor maker's figure if it differs.\nThen bend a tab of each washer flat against its nut.",
+   "moves": [
+    {
+     "p": [
+      "tab_washer_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "tab_washer_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "nut_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    },
+    {
+     "p": [
+      "nut_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "screw"
+    },
+    {
+     "p": [
+      "grommet"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Bolt the bracket to the right frame",
+   "note": "",
+   "moves": [
+    {
+     "p": [
+      "bracket"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "bracket_screws"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Mount the controller and heat sink",
+   "note": "Put the thermal pad between them, and screw both to the shelf.\nTie the cables along the bracket's outer side, away from the wheel.",
+   "moves": [
+    {
+     "p": [
+      "controller"
+     ],
+     "d": [
+      0,
+      0.643,
+      0.766
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "heatsink"
+     ],
+     "d": [
+      0,
+      0.643,
+      0.766
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Fit the lamps, handle and right shell",
+   "note": "Seal each lamp into the shell and run its cable first.\nThe belly passes just over the hinge.",
+   "moves": [
+    {
+     "p": [
+      "shell_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "lamp"
+     ],
+     "d": [
+      0.66,
+      -0.75,
+      0
+     ],
+     "how": "glue"
+    },
+    {
+     "p": [
+      "handle",
+      "tail_lamp"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Close the left shell",
+   "note": "Guide the handle into its sockets as the halves meet.",
+   "moves": [
+    {
+     "p": [
+      "shell_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "lamp_l"
+     ],
+     "d": [
+      -0.66,
+      -0.75,
+      0
+     ],
+     "how": "glue"
+    }
+   ]
+  },
+  {
+   "title": "Screw the shells to the frames",
+   "note": "Four M6 screws a side, with threadlocker.",
+   "moves": [
+    {
+     "p": [
+      "screws_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    },
+    {
+     "p": [
+      "screws_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Bolt across the seam",
+   "note": "Two of the four bolts pass through the handle's ends.\nNever lift the machine without them.",
+   "moves": [
+    {
+     "p": [
+      "seam_bolt_low",
+      "seam_bolt_top",
+      "seam_bolt_tail",
+      "seam_bolt_rear"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "screw"
+    },
+    {
+     "p": [
+      "seam_nut_low",
+      "seam_nut_top",
+      "seam_nut_tail",
+      "seam_nut_rear"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Set a pedal in each hinge",
+   "note": "Hold the two spring washers against the knuckles, then push the barrel in between them.",
+   "moves": [
+    {
+     "p": [
+      "hinge_washer_r_back",
+      "hinge_washer_r_front"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pedal_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "hinge_washer_l_back",
+      "hinge_washer_l_front"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pedal_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Slide in the pins and clip them",
+   "note": "Snap a clip into the groove at both ends.\nThe folded pedal should then stay up by itself.",
+   "moves": [
+    {
+     "p": [
+      "pin_r"
+     ],
+     "d": [
+      0,
+      -1,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pin_l"
+     ],
+     "d": [
+      0,
+      -1,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pin_clip_r_back"
+     ],
+     "d": [
+      0,
+      1,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pin_clip_r_front"
+     ],
+     "d": [
+      0,
+      -1,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pin_clip_l_back"
+     ],
+     "d": [
+      0,
+      1,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pin_clip_l_front"
+     ],
+     "d": [
+      0,
+      -1,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Seat the battery packs in their cases",
+   "note": "The cells are built and tested by a battery maker.\nLeave both packs unplugged.",
+   "moves": [
+    {
+     "p": [
+      "battery_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "battery_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "cells_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "cells_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "battery_lid_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "battery_lid_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    }
+   ]
+  },
+  {
+   "title": "Screw on the pod rings",
+   "note": "Their inner ledge traps the battery cases.",
+   "moves": [
+    {
+     "p": [
+      "pod_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pod_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "pod_screws_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    },
+    {
+     "p": [
+      "pod_screws_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Have the electrics connected and checked",
+   "note": "A qualified technician connects the packs, controller, lamps and motor, then checks insulation and fuses.\nFirst power-up is with the wheel off the ground and nobody on it.",
+   "moves": []
+  },
+  {
+   "title": "Screw on the side covers",
+   "note": "Lay the foam in the gap behind each cover.",
+   "moves": [
+    {
+     "p": [
+      "cover_r",
+      "coverband_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "cover_l",
+      "coverband_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": ""
+    },
+    {
+     "p": [
+      "cover_screws_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "screw"
+    },
+    {
+     "p": [
+      "cover_screws_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Glue on the trims and grip pads",
+   "note": "Degrease all faces first.",
+   "moves": [
+    {
+     "p": [
+      "accent_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "glue"
+    },
+    {
+     "p": [
+      "accent_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "glue"
+    },
+    {
+     "p": [
+      "trim_r",
+      "crease_r"
+     ],
+     "d": [
+      1,
+      0,
+      0
+     ],
+     "how": "glue"
+    },
+    {
+     "p": [
+      "trim_l",
+      "crease_l"
+     ],
+     "d": [
+      -1,
+      0,
+      0
+     ],
+     "how": "glue"
+    },
+    {
+     "p": [
+      "grip_r"
+     ],
+     "d": [
+      0,
+      0,
+      1
+     ],
+     "how": "glue"
+    },
+    {
+     "p": [
+      "grip_l"
+     ],
+     "d": [
+      0,
+      0,
+      1
+     ],
+     "how": "glue"
+    }
+   ]
+  }
+ ],
+ "made": [
+  {
+   "parts": [
+    "frame"
+   ],
+   "steps": [
+    {
+     "title": "Mill the side frames",
+     "note": "One right and one left, mirrored.\nMill the web and foot from one block.\nLeave a 2 mm radius in the hinge gap.",
+     "by": "mill",
+     "dir": "+x"
+    },
+    {
+     "title": "Tap the screw holes",
+     "note": "Four M6 for the shell in each frame.\nTwo M5 for the controller bracket, needed in the right one only.",
+     "by": "thread",
+     "dir": ""
+    },
+    {
+     "title": "Anodize the frames",
+     "note": "Mask the axle slot and the pin bores.",
+     "by": "coat",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hub"
+   ],
+   "steps": [
+    {
+     "title": "Cast the motor drum",
+     "note": "It is open on the right, so the stator can go in.",
+     "by": "mold",
+     "dir": "+x"
+    },
+    {
+     "title": "Turn the rim and bearing seat",
+     "note": "Finish the 254 mm bead seats, humps and bearing seat in one setup.\nBolt the side plate on for the last cut, so both bearing seats line up.",
+     "by": "turn",
+     "dir": "+x"
+    },
+    {
+     "title": "Mill the pockets, then drill for the valve",
+     "note": "",
+     "by": "mill",
+     "dir": "-x"
+    },
+    {
+     "title": "Tap ten holes for the side plate",
+     "note": "",
+     "by": "thread",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pedal"
+   ],
+   "steps": [
+    {
+     "title": "Extrude the pedal profile",
+     "note": "The windows run the full length, so one die makes both pedals. For one-offs, mill or wire-cut the profile.",
+     "by": "extrude",
+     "dir": ""
+    },
+    {
+     "title": "Trim the outline and bore the hinge",
+     "note": "",
+     "by": "mill",
+     "dir": "+z"
+    },
+    {
+     "title": "Anodize the pedals",
+     "note": "",
+     "by": "coat",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "handle"
+   ],
+   "steps": [
+    {
+     "title": "Bend the handle tube",
+     "note": "Centerline radius 243 mm. Trim both ends after bending.",
+     "by": "bend",
+     "dir": ""
+    },
+    {
+     "title": "Anodize it black",
+     "note": "",
+     "by": "coat",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "shell"
+   ],
+   "steps": [
+    {
+     "title": "Mold the two shell halves",
+     "note": "The left half is a mirror image, so it needs its own mold.\nA prototype can be 3D printed in nylon instead.",
+     "by": "mold",
+     "dir": "-x"
+    },
+    {
+     "title": "Paint them",
+     "note": "Keep paint out of the handle sockets and off the seam.",
+     "by": "coat",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "pod"
+   ],
+   "steps": [
+    {
+     "title": "Mold the pod rings",
+     "note": "",
+     "by": "mold",
+     "dir": "+x"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "accent"
+   ],
+   "steps": [
+    {
+     "title": "Mold the accent rings",
+     "note": "",
+     "by": "mold",
+     "dir": "+x"
+    },
+    {
+     "title": "Paint them to match the shell",
+     "note": "",
+     "by": "coat",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "cover"
+   ],
+   "steps": [
+    {
+     "title": "Mold the smoked side covers",
+     "note": "",
+     "by": "mold",
+     "dir": "+x"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "grip"
+   ],
+   "steps": [
+    {
+     "title": "Mold the grip pads",
+     "note": "",
+     "by": "mold",
+     "dir": "+z"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "trim",
+    "crease"
+   ],
+   "steps": [
+    {
+     "title": "Mold the highlight trims",
+     "note": "",
+     "by": "mold",
+     "dir": "+x"
+    },
+    {
+     "title": "Paint the trims",
+     "note": "",
+     "by": "coat",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "hub_plate"
+   ],
+   "steps": [
+    {
+     "title": "Turn and mill the side plate",
+     "note": "",
+     "by": "mill",
+     "dir": "+x"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "spacer"
+   ],
+   "steps": [
+    {
+     "title": "Turn the axle spacers",
+     "note": "Keep both ends square and flat. They carry the nuts' clamp force.",
+     "by": "turn",
+     "dir": "+x"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "tab_washer"
+   ],
+   "steps": [
+    {
+     "title": "Laser-cut the tab washers",
+     "note": "Leave the tabs flat for now. They bend up on the nuts.",
+     "by": "cut",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "bracket"
+   ],
+   "steps": [
+    {
+     "title": "Laser-cut the strip and shelf",
+     "note": "",
+     "by": "cut",
+     "dir": ""
+    },
+    {
+     "title": "Weld the shelf to the strip",
+     "note": "Weld along the whole joint.",
+     "by": "weld",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "heatsink"
+   ],
+   "steps": [
+    {
+     "title": "Mill the heat sink",
+     "note": "",
+     "by": "mill",
+     "dir": "+z"
+    },
+    {
+     "title": "Anodize it black",
+     "note": "",
+     "by": "coat",
+     "dir": ""
+    }
+   ]
+  },
+  {
+   "parts": [
+    "battery"
+   ],
+   "steps": [
+    {
+     "title": "Mold the battery cases",
+     "note": "",
+     "by": "mold",
+     "dir": "+x"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "battery_lid"
+   ],
+   "steps": [
+    {
+     "title": "Mold the battery lids",
+     "note": "",
+     "by": "mold",
+     "dir": "+x"
+    }
+   ]
+  },
+  {
+   "parts": [
+    "fender"
+   ],
+   "steps": [
+    {
+     "title": "Mold the inner fender",
+     "note": "",
+     "by": "mold",
+     "dir": "-z"
+    }
+   ]
+  }
+ ]
+}
