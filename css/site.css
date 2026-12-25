@@ -138,3 +138,4 @@ footer{background:var(--blue);color:#fff;padding:clamp(44px,6vw,72px) 0}footer .
 @media(max-width:860px){.cellpick{grid-template-columns:minmax(0,1fr)}.key .btn{margin-left:0}}
 #power .sch{grid-template-columns:minmax(0,1fr) 290px;gap:clamp(20px,2.6vw,34px)}@media(max-width:980px){#power .sch{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px) and (min-width:861px){nav .wrap{gap:0 16px}nav a{font-size:14px}}
+#use figure video{width:100%}
