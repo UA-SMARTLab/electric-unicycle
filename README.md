@@ -1,6 +1,6 @@
 # Electric unicycle: from one sketch to a 3D product
 
-An interactive product website and AIPPD test case: sketch to 3D object, timeline, film, exploded view, assembly, production, toolpath, load tests, use, colors and review.
+An interactive product website and AIPPD test case: sketch to 3D object, timeline, film, exploded view, assembly, production, toolpath, load tests, power and electronics, use, colors and review.
 It is plain HTML, CSS and JavaScript. There is nothing to build or install.
 
 ## Put it on GitHub Pages
@@ -36,6 +36,7 @@ Then open http://localhost:8000.
 | Texts, part descriptions, color presets | `js/content.js` and `index.html` |
 | Assembly and production steps | `data/story.json` |
 | Colors, type and layout of the page | `css/site.css` |
+| Electronic components, links and schematics | `js/electronics.js` |
 | How the 3D views behave | `js/site.js` and `js/bike.js` |
 | The film | replace `media/film.mp4` and `media/film-poster.jpg`, or edit `tools/film.html` and run `python tools/render-film.py` |
 
@@ -50,6 +51,7 @@ If you replace `media/sketch.jpg`, also update `SKETCH` in `js/bike.js`: it is t
 - `media/editor.mp4`: a cut of real screen recordings of the 3D Builds project. If you replace it, also replace `media/editor-poster.jpg` and set the start time of each step (`data-t`, in seconds) in `index.html`.
 - Figures and design decisions: the product documentation and the AIPPD case, December 2026.
 - `data/stress.bin`: simulated landing tests, thinned out for the web and scaled to the load case in the documentation.
+- Power and electronics: wire sizes, fuses and layout come from the product documentation. Components were picked for this site from makers' data in December 2026. An electrical engineer has not checked them.
 - The range calculator is a rough estimate made for this website. It is not in the documentation.
 
 This is a concept. No machine has been built or approved for riding.

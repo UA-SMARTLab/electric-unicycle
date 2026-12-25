@@ -2,8 +2,10 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadParts, Bike, makeScene, placeCamera, sketchView, SKETCH, ease, DEFAULT_LOOK } from './bike.js';
 import { PROCESS, PARTS, MADE, METHODS, TESTS, PRESETS, SWATCHES } from './content.js';
+import { electronics } from './electronics.js';
 
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+electronics();
 { // the editor recording and its list of steps
   const v = $('editor'), steps = [...$('chap').querySelectorAll('button')]; if (calm) { v.autoplay = false; v.pause(); }
   const mark = () => { let now = steps[0]; steps.forEach(b => { if (v.currentTime >= b.dataset.t - .05) now = b; }); steps.forEach(b => b === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); };

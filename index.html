@@ -15,7 +15,7 @@
 </head>
 <body>
 <nav aria-label="Chapters"><div class="wrap">
-  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#made">Timeline</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a>
+  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#made">Timeline</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#power">Electronics</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a>
 </div></nav>
 
 <section id="top" class="grid">
@@ -133,9 +133,35 @@
   </div>
 </div></section>
 
-<section id="use"><div class="wrap"><div class="split">
+<section id="power"><div class="wrap">
+  <div class="head"><p class="mono">09. Power and electronics</p><h2>Two batteries, one controller, one motor</h2><p>If the motor cuts out, the rider falls. So either battery can feed the motor alone, and two processors watch each other. Tap any part of a schematic to see a real component that fits.</p></div>
+  <div class="pick" id="ePick"></div>
+  <p id="eText"></p>
+  <div class="split sch">
+    <div><div class="box draw" id="eDraw"></div><div class="row key"><span class="k1">Main power</span><span class="k2">Supply and charging</span><span class="k3">Signals</span><button class="btn line" id="eSave">Download this schematic</button></div></div>
+    <div id="ePart" aria-live="polite"></div>
+  </div>
+  <p class="black"><b>A proposal for an electrical engineer to check, not a wiring plan to build from.</b> Nothing here has been built or tested. A pack this size can start a fire if it is assembled wrongly, and values, layout and certification are still missing.</p>
+  <div class="split cellpick">
+    <div><h3>The cell decides: far, or fast?</h3><p>There is room for 32 cells. A high-capacity cell gives range, a high-power cell gives a stronger push when the rider leans.</p>
+      <div class="pick" id="cPick"><button data-k="m35">Molicel M35A</button><button data-k="s25">Samsung 25R</button></div>
+      <p>The design uses the first. Compare it with the <a href="https://www.18650batterystore.com/collections/18650-batteries/products/samsung-25r-18650" target="_blank" rel="noopener">Samsung INR18650-25R</a>.</p></div>
+    <div><div class="meter"><b id="cWh"></b><span>energy on board</span><i><u id="barWh"></u></i></div><div class="meter"><b id="cW"></b><span>continuous battery power, <em id="cA"></em> per side</span><i><u id="barW"></u></i></div></div>
+  </div>
+  <h3 class="sub">Parts list</h3>
+  <div class="tbl"><table><thead><tr><th>Job</th><th>Component</th><th>Rating</th><th>Number</th></tr></thead><tbody id="eList"></tbody></table></div>
+  <p class="note"><b>Start on the bench.</b> The makers sell test boards for most of this: <a href="https://www.st.com/en/evaluation-tools/nucleo-g474re.html" target="_blank" rel="noopener">NUCLEO-G474RE</a> for the balance computer, <a href="https://www.ti.com/tool/DRV8353RS-EVM" target="_blank" rel="noopener">DRV8353RS-EVM</a> for the motor drive (15 A) and <a href="https://www.ti.com/product/BQ76952" target="_blank" rel="noopener">BQ76952EVM</a> for the battery. Run them from a current-limited lab supply before any battery is involved.</p>
+  <div class="cards">
+    <div><p class="mono">Open question 1</p><div class="from">Braking on a full battery</div><p>Braking pushes power back into the pack. A full pack cannot take it, so the machine has to slow the rider first.</p></div>
+    <div><p class="mono">Open question 2</p><div class="from">One motor drive</div><p>A single failed switch can still stop the wheel. A second set of windings and a backup drive need study.</p></div>
+    <div><p class="mono">Open question 3</p><div class="from"><s>10 mm</s> 14 mm bore</div><p>The motor cable is 8 to 9 mm thick. With its grommet it does not fit the 10 mm hole now in the shaft.</p></div>
+    <div><p class="mono">Open question 4</p><div class="from">The 3 A light fuse</div><p>The 12 V supply stops at about 1 A, so a 3 A fuse behind it would never blow. It needs a smaller one.</p></div>
+  </div>
+</div></section>
+
+<section id="use" class="grid"><div class="wrap"><div class="split">
   <div class="stage" id="vUse"><span class="hint">Drag to turn it</span></div>
-  <div class="panel"><p class="mono">09. In use</p><h2>Ride it, fold it, carry it</h2><p>It is designed for short city trips. The pedals fold up against the body, and the opening in the top is the carrying handle.</p>
+  <div class="panel"><p class="mono">10. In use</p><h2>Ride it, fold it, carry it</h2><p>It is designed for short city trips. The pedals fold up against the body, and the opening in the top is the carrying handle.</p>
     <div class="row"><button class="btn line" id="uRoll" aria-pressed="true">Roll</button><button class="btn line" id="uFold" aria-pressed="false">Fold pedals</button><button class="btn line" id="uLight" aria-pressed="false">Lights</button></div>
     <label class="f" for="speed">Speed <span id="speedOut"></span><input type="range" id="speed" min="6" max="25" step="1" value="18"></label>
     <label class="f" for="rider">Rider <span id="riderOut"></span><input type="range" id="rider" min="40" max="100" step="1" value="75"></label>
@@ -145,17 +171,17 @@
   <figure><img src="media/riding.jpg" alt="A rider in a helmet stands on the unicycle on a city street at dusk" loading="lazy"><figcaption>Intended use in the city. The riding scene is an illustration, not evidence that the machine balances.</figcaption></figure>
 </div></section>
 
-<section id="color" class="grid"><div class="wrap"><div class="split">
+<section id="color"><div class="wrap"><div class="split">
   <div class="stage" id="vColor"><span class="hint">Drag to turn it</span></div>
-  <div><div class="head" style="margin-bottom:18px"><p class="mono">10. Colors</p><h2>Make it yours</h2><p>Your colors follow you through the whole page.</p></div>
+  <div><div class="head" style="margin-bottom:18px"><p class="mono">11. Colors</p><h2>Make it yours</h2><p>Your colors follow you through the whole page.</p></div>
     <div class="row" id="presets" style="margin-bottom:20px;gap:6px"></div>
     <div id="swatches"></div>
     <div class="row"><button class="btn" id="copyLook">Copy link to this look</button><button class="btn line" id="savePic">Save a picture</button></div>
     <p id="said" aria-live="polite"></p></div>
 </div></div></section>
 
-<section id="review"><div class="wrap">
-  <div class="head"><p class="mono">11. Review</p><h2>The engineer stays in charge</h2><p>A check of the body shell for injection molding shows that it is not ready yet.</p></div>
+<section id="review" class="grid"><div class="wrap">
+  <div class="head"><p class="mono">12. Review</p><h2>The engineer stays in charge</h2><p>A check of the body shell for injection molding shows that it is not ready yet.</p></div>
   <div class="split"><img src="media/shell-check.webp" alt="Inside of a shell half, with undercuts marked in red" loading="lazy">
     <div class="stats"><div><b>1.7 mm</b><span>wall at the thinnest spot, against a specified 3.5 mm</span></div><div><b>Undercuts</b><span>marked in red, lock the part in a two-part mold</span></div><div><b>0° draft</b><span>on many walls, so the part may stick</span></div></div></div>
   <p class="black"><b>This is a concept, not a rideable product.</b> No part has been built. Balance, impact, fatigue, heat and battery safety are all untested. Please don’t build one to ride from this page.</p>
