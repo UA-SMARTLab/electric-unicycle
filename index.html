@@ -15,7 +15,7 @@
 </head>
 <body>
 <nav aria-label="Chapters"><div class="wrap">
-  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#made">Timeline</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#power">Electronics</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a>
+  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#made">Timeline</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#power">Electronics</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a><a href="#second">Second design</a>
 </div></nav>
 
 <section id="top" class="grid">
@@ -25,6 +25,7 @@
       <h1><em>Electric unicycle</em>From one sketch to a full 3D product</h1>
       <p>One wheel with the motor inside, a battery in each side, and pedals that fold up to carry it. See how it was designed, then take it apart yourself.</p>
       <div class="row"><a class="btn" href="#process">Start with the sketch</a><a class="btn line" href="#color">Choose your colors</a></div>
+      <p>No sketch? See a <a href="#second">second design that started from one written prompt</a>.</p>
     </div>
     <div class="stage" id="vHero" role="img" aria-label="A blue line drawing of the electric unicycle turns into the finished orange product"><span class="hint">Drag to turn it</span></div>
   </div>
@@ -173,7 +174,7 @@
 
 <section id="color"><div class="wrap"><div class="split">
   <div class="stage" id="vColor"><span class="hint">Drag to turn it</span></div>
-  <div><div class="head" style="margin-bottom:18px"><p class="mono">11. Colors</p><h2>Make it yours</h2><p>Your colors follow you through the whole page.</p></div>
+  <div><div class="head" style="margin-bottom:18px"><p class="mono">11. Colors</p><h2>Make it yours</h2><p>Your colors follow this design through the whole page.</p></div>
     <div class="row" id="presets" style="margin-bottom:20px;gap:6px"></div>
     <div id="swatches"></div>
     <div class="row"><button class="btn" id="copyLook">Copy link to this look</button><button class="btn line" id="savePic">Save a picture</button></div>
@@ -193,10 +194,69 @@
   </div>
 </div></section>
 
+<section id="second" class="grid" data-nav="second"><div class="wrap">
+  <div class="head"><p class="mono">13. Another example</p><h2>Same product, no sketch: one written prompt</h2><p>The first design followed a drawing. This one had no picture to look at, only a sentence. The shape is Claude’s own proposal.</p></div>
+  <div class="split">
+    <div class="stage" id="vSecond" role="img" aria-label="The second electric unicycle: a slim pale grey teardrop shell with a ring-shaped handle and magenta details"><p class="wait">Loading the 3D model…</p><span class="hint">Drag to turn it</span></div>
+    <div class="ask"><figure class="prompt"><figcaption class="mono">The prompt</figcaption><blockquote>Use 3D builds to create an electric unicycle in Dyson style with an aerodynamic shape</blockquote></figure>
+      <p>What came back: a teardrop shell around an open wheel, a ring you carry it by, and an arc of cooling cones over the motor.</p>
+      <div class="row"><button class="btn" id="sBeside" aria-pressed="false" disabled>Put it beside the first design</button></div>
+      <p class="fine">An original study in a borrowed design language. It is not a Dyson product and has no link with the company.</p></div>
+  </div>
+  <ol class="times"><li><time>07:18</time><h3>One prompt</h3><p>No sketch, photo or sizes. Claude asked two questions and its suggested answers were accepted.</p></li><li><time>07:25</time><h3>A whole machine</h3><p>First complete 3D model, under eight minutes after the prompt.</p></li><li><time>07:46</time><h3>After a safety check</h3><p>The check found a battery far too small and a motor not locked to its axle. Both reworked.</p></li><li><time>08:05</time><h3>Made circular</h3><p>A second request: no glue, easy to repair and upgrade.</p></li><li><time>08:19</time><h3>Quicker tire change</h3><p>From 28 screws down to 4 screws and one nut.</p></li><li><time>09:16</time><h3>Airflow simulated</h3><p>Does the aerodynamic shape do anything? See below.</p></li></ol>
+  <p class="note">Times of the saved versions on 26 December 2026, in Brussels time, waiting included. After the first prompt, short written requests steered the design. No image was given at any point.</p>
+  <h3 class="sub">Two ways to start</h3>
+  <div class="tbl two"><table><thead><tr><th></th><th>From a sketch</th><th>From a prompt</th></tr></thead><tbody>
+    <tr><th>What went in</th><td>One digital drawing</td><td>One sentence</td></tr>
+    <tr><th>Who set the look</th><td>The designer. The model follows the drawing.</td><td>Claude, within the style that was asked for</td></tr>
+    <tr><th>Parts modeled</th><td>112</td><td>113</td></tr>
+    <tr><th>Height and wheel</th><td>497 mm, 394 mm wheel</td><td>640 mm with the ring, 419 mm wheel</td></tr>
+    <tr><th>Battery</th><td>400 Wh in two packs</td><td>324 Wh in one pack</td></tr>
+    <tr><th>Mass, modeled</th><td>21.5 kg</td><td>22.6 kg</td></tr></tbody></table></div>
+</div></section>
+
+<section id="circular" data-nav="second"><div class="wrap">
+  <div class="head"><p class="mono">14. Circular design</p><h2>No glue, so everything comes apart</h2><p>Pick a repair. The slider shows only what has to come off, in order, with the part you are after in blue. Tap any part to see what it is made of.</p></div>
+  <div class="pick" id="rPick"></div>
+  <div class="split">
+    <div class="stage grid box" id="vRepair"><p class="wait">Loading the 3D model…</p><span class="hint">Drag to turn, tap a part</span></div>
+    <div class="job"><div><h3 id="rName">Tire</h3><p class="mono" id="rCount"></p></div><ol id="rSteps"></ol>
+      <label class="f" for="rOpen">Taken apart <span id="rOut">0%</span><input type="range" id="rOpen" min="0" max="1" step="0.001" value="0" disabled></label>
+      <div class="row"><button class="btn line" id="rMat" aria-pressed="false" disabled>Sort by material</button></div><ul id="rSort" hidden></ul><p id="rTap" aria-live="polite"></p></div>
+  </div>
+  <div class="cards">
+    <div><p class="mono">Joints</p><div class="from"><s>Glue</s> 70 screws</div><p>Screws, locking washers and loose rubber seals replace glue, tape, threadlocker and tire sealant.</p></div>
+    <div><p class="mono">Tire change</p><div class="from"><s>28</s> 4 screws, 1 nut</div><p>All on the left. The parts to undo are magenta, so the color tells you where to start.</p></div>
+    <div><p class="mono">Upgrades</p><div class="from">Plug-in modules</div><p>Battery, controller, lamps, display, button and charging port each come out on their own.</p></div>
+    <div><p class="mono">Recycling</p><div class="from">10.4 kg of light metal</div><p>Frames, pedals and body in aluminum and magnesium. The plastics are colored through, not painted.</p></div>
+  </div>
+  <p class="note"><b>Where it still falls short.</b> The motor takes 14 screws and 2 nuts. A bigger battery does not fit, so an upgrade means better cells in the same size of pack. The movements are an illustration: nobody has taken a real one apart, and seals, screws and doors are untested.</p>
+</div></section>
+
+<section id="airflow" class="grid" data-nav="second"><div class="wrap">
+  <div class="head"><p class="mono">15. Airflow</p><h2>Is the aerodynamic shape worth it?</h2><p>A little. The prompt asked for it, so a flow simulation checked it. At city speed the rider’s body meets far more air than the machine does.</p></div>
+  <div class="pick" id="aPick"></div>
+  <div class="split">
+    <div class="stage box" id="vAir"><p class="wait">Loading the simulation…</p><span class="hint">Drag to turn it</span></div>
+    <div><p id="aText"></p>
+      <label class="f" for="aSpeed" style="margin-top:12px">Speed <span id="aSpeedOut"></span><input type="range" id="aSpeed" min="10" max="35" step="1" value="25" disabled></label>
+      <div class="nums"><div><b id="aDrag">2.1 N</b><span>drag on the unicycle</span></div><div><b id="aPower">14 W</b><span>to push it through the air</span></div><div><b id="aBox">2.5 N</b><span>same size, square-edged shell</span></div><div><b id="aShare">11%</b><span>of all drag, with a rider</span></div></div>
+      <div id="aSplit"><u id="aMe"></u></div><div class="ends"><span id="aMeW"></span><span id="aBodyW"></span></div>
+      <label class="f" for="aRider" style="margin-top:12px">Rider’s drag area <span id="aRiderOut"></span><input type="range" id="aRider" min="0.4" max="0.8" step="0.01" value="0.6" disabled></label>
+      <div class="ramp air"></div><div class="ends" id="aKey"></div>
+      <div class="row" style="margin-top:12px"><button class="btn line" id="aLines" aria-pressed="true" disabled>Flow lines</button></div></div>
+  </div>
+  <details><summary>How far to trust this</summary>
+    <p>About ±20%. The flow was solved at one speed on a grid of 7 mm cells, with the road moving and the wheel turning. The speed slider scales that answer. The same solver put the drag of a plain cube 3% above the published figure, and a coarser grid gave the unicycle 12% less drag.</p>
+    <p>The 16% gap with the square-edged shell is smaller than that margin, so it is a hint and not proof. The rider’s drag area is an assumption for an upright adult. Legs beside the shell, side wind and air through the cooling cones are left out.</p>
+  </details>
+  <p class="black"><b>This one is a concept too.</b> Nothing has been built or ridden. Its last safety check came before the glue-free changes. Losing power can throw the rider, and a lithium battery can catch fire. Please don’t build one to ride from this page.</p>
+</div></section>
+
 <footer><div class="wrap">
   <div><h2>Try it with your next sketch</h2><p style="margin-top:14px">Next workshop: from sketch to render to 3D, 15 February 2027, UGent campus Kortrijk.</p><a class="btn" href="https://www.aippd.be">Learn it hands-on at aippd.be</a></div>
   <div><p>AIPPD, AI powered product design. A TETRA project of UGent and UAntwerpen, supported by VLAIO and the Flanders AI Research Program.</p>
-  <p>The concept was developed with Claude 3D Builds.</p><p><a href="#top">Back to the top</a></p></div>
+  <p>Both concepts were developed with Claude 3D Builds.</p><p><a href="#top">Back to the top</a></p></div>
 </div></footer>
 <canvas id="gl" aria-hidden="true"></canvas>
 <noscript><p id="nogl">The 3D views need JavaScript. The film and the text work without it.</p></noscript>

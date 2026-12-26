@@ -1,6 +1,7 @@
 # Electric unicycle: from one sketch to a 3D product
 
 An interactive product website and AIPPD test case: sketch to 3D object, timeline, film, exploded view, assembly, production, toolpath, load tests, power and electronics, use, colors and review.
+It ends with a second design that started from one written prompt, with repairs to play through and an airflow simulation.
 It is plain HTML, CSS and JavaScript. There is nothing to build or install.
 
 ## Put it on GitHub Pages
@@ -37,6 +38,7 @@ Then open http://localhost:8000.
 | Assembly and production steps | `data/story.json` |
 | Colors, type and layout of the page | `css/site.css` |
 | Electronic components, links and schematics | `js/electronics.js` |
+| The second design: repair steps and texts | `js/second.js`, and `index.html` from `id="second"` on |
 | How the 3D views behave | `js/site.js` and `js/bike.js` |
 | The film | replace `media/film.mp4` and `media/film-poster.jpg`, or edit `tools/film.html` and run `python tools/render-film.py` |
 
@@ -54,6 +56,7 @@ If you replace `media/sketch.jpg`, also update `SKETCH` in `js/bike.js`: it is t
 - `data/stress.bin`: simulated landing tests, thinned out for the web and scaled to the load case in the documentation.
 - Power and electronics: wire sizes, fuses and layout come from the product documentation. Components were picked for this site from makers' data. An electrical engineer has not checked them.
 - The range calculator is a rough estimate made for this website. It is not in the documentation.
+- Second design (`data/second.json`, `data/second.bin`): the saved 3D Builds project of 26 December 2026. It holds the part shapes, the disassembly movements and a thinned-out airflow result. Speeds other than 25 km/h are scaled from one simulation, which is accurate to about 20%.
 
 This is a concept. No machine has been built or approved for riding.
 

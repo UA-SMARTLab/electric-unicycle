@@ -3,6 +3,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { loadParts, Bike, makeScene, placeCamera, sketchView, SKETCH, ease, DEFAULT_LOOK } from './bike.js';
 import { PROCESS, PARTS, MADE, METHODS, TESTS, PRESETS, SWATCHES } from './content.js';
 import { electronics } from './electronics.js';
+import { secondDesign } from './second.js';
 
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 electronics();
@@ -264,6 +265,12 @@ async function start() {
     const x = c.getContext('2d'); x.fillStyle = '#f4f6f8'; x.fillRect(0, 0, w, h); x.drawImage(canvas, 0, 0); renderer.setPixelRatio(pr); renderer.setSize(size.x, size.y, false); redraw();
     c.toBlob(b => { const a = el('a', { href: URL.createObjectURL(b), download: 'my-unicycle.png' }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }); };
 
+  /* 9. The second design loads when the reader gets near it */
+  paint.cam = cam; paint.place = (v, aspect) => placeCamera(cam, v, aspect);
+  const near = new IntersectionObserver(e => { if (!e.some(x => x.isIntersecting)) return; near.disconnect();
+    secondDesign({ view, paint, makeScene, renderer, env, bike, scene, redraw, idleTurn, calm, ease, fillTrack }).catch(err => { console.error(err); document.querySelectorAll('.wait').forEach(w => { w.textContent = 'This model did not load. Reload the page to try again.'; }); }); }, { rootMargin: '1600px 0px' });
+  ['second', 'circular', 'airflow'].forEach(id => near.observe($(id)));
+
   /* ---------- the loop: only draws views that are on screen, and only when something changed ---------- */
   const BAR = 64; // height of the top bar: the canvas starts below it
   let W = 0, H = 0, lastY = -1, last = performance.now(), busy = false;
@@ -281,7 +288,7 @@ async function start() {
   window.__frame = frame; // lets the test script draw single frames
   document.documentElement.classList.add('ready'); requestAnimationFrame(frame);
 
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav a').forEach(a => a.hash === '#' + e.target.id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-45% 0px -50% 0px' }); document.querySelectorAll('section').forEach(s => io.observe(s));
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav a').forEach(a => a.hash === '#' + (e.target.dataset.nav || e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-45% 0px -50% 0px' }); document.querySelectorAll('section').forEach(s => io.observe(s));
 }
 
 // Stress maps from the finite-element results: position, stress as a share of the peak, and movement.

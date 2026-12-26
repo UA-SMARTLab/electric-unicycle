@@ -139,3 +139,15 @@ footer{background:var(--blue);color:#fff;padding:clamp(44px,6vw,72px) 0}footer .
 #power .sch{grid-template-columns:minmax(0,1fr) 290px;gap:clamp(20px,2.6vw,34px)}@media(max-width:980px){#power .sch{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1180px) and (min-width:861px){nav .wrap{gap:0 16px}nav a{font-size:14px}}
 #use figure video{width:100%}
+
+/* Second design: prompt, repairs, airflow */
+#second .stage{height:clamp(400px,64svh,640px)}#circular .stage,#airflow .stage{height:clamp(380px,64svh,640px)}#airflow .stage{background:#fff}#circular .split,#airflow .split{align-items:start}
+.wait{position:absolute;inset:0;display:grid;place-content:center;font-size:15px;color:var(--soft);max-width:none}
+.ask{display:grid;gap:20px}.prompt{margin:0;background:var(--ink);color:#fff;padding:clamp(20px,2.4vw,30px);display:grid;gap:14px}.prompt figcaption{margin:0;color:#9db9ff;font-size:12.5px}.prompt blockquote{margin:0;font:500 clamp(18px,1.7vw,22px)/1.5 "IBM Plex Mono",monospace}.fine{font-size:14px;color:var(--soft)}
+.two th:first-child{text-align:left}.two tbody th{font-weight:600}.two td:last-child,.two th:last-child{text-align:left}.two table{min-width:560px}
+.job{display:grid;gap:16px;align-content:start}.job h3{font-size:27px}#rSteps{list-style:none;margin:0;padding:0;counter-reset:s;border-top:1px solid var(--line)}#rSteps li{counter-increment:s;border-bottom:1px solid var(--line)}
+#rSteps button{display:grid;grid-template-columns:26px minmax(0,1fr);width:100%;min-height:44px;text-align:left;border:0;background:none;padding:9px 0;font-size:15px;line-height:1.45;color:var(--soft)}#rSteps button::before{content:counter(s);font:500 13px/1.7 "IBM Plex Mono",monospace;color:var(--blue)}#rSteps button:hover,#rSteps .done button{color:var(--text)}#rSteps [aria-current] button{color:var(--ink);font-weight:600}
+#rSort{list-style:none;margin:0;padding:0;font-size:15px}#rSort li{display:flex;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--rule)}#rSort i{width:16px;height:16px;flex:none}#rSort b{margin-left:auto;font-variant-numeric:tabular-nums}#rTap{min-height:52px;font-size:15px;color:var(--ink)}
+.ramp.air{margin-top:16px;background:linear-gradient(90deg,#1b5cf5,#eff1f4 50%,#d2431f)}.ends{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--soft);margin-top:4px;font-variant-numeric:tabular-nums}
+#aSplit{height:14px;background:#10151c24}#aSplit u{display:block;height:100%;background:var(--blue)}#airflow .black{margin-top:32px}#aText{min-height:78px}
+@media(max-width:860px){#second .stage,#circular .stage,#airflow .stage{height:96vw}#aText{min-height:0}}
