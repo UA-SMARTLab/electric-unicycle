@@ -15,7 +15,15 @@
 </head>
 <body>
 <nav aria-label="Chapters"><div class="wrap">
-  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a><a href="#process">Sketch</a><a href="#made">Timeline</a><a href="#film">Film</a><a href="#anatomy">Inside</a><a href="#build">Assembly</a><a href="#make">Production</a><a href="#tests">Tests</a><a href="#power">Electronics</a><a href="#use">Use</a><a href="#color">Colors</a><a href="#review">Review</a><a href="#second">Second design</a>
+  <a class="mark" href="https://www.aippd.be">AIPPD <span>AI powered<br>product design</span></a>
+  <button id="menuBtn" aria-expanded="false" aria-controls="menu"><span id="here">Chapters</span><i></i></button>
+  <div id="menu">
+    <div class="grp"><button aria-expanded="false" aria-controls="g-process">Idea</button><ul id="g-process"><li><a href="#process"><span>01</span>Sketch to object</a></li><li><a href="#made"><span>02</span>Timeline</a></li><li><a href="#film"><span>03</span>Film</a></li></ul></div>
+    <div class="grp"><button aria-expanded="false" aria-controls="g-anatomy">Product</button><ul id="g-anatomy"><li><a href="#anatomy"><span>04</span>Inside</a></li><li><a href="#build"><span>05</span>Assembly</a></li><li><a href="#make"><span>06</span>Production</a></li><li><a href="#cam"><span>07</span>CAD to CAM</a></li></ul></div>
+    <div class="grp"><button aria-expanded="false" aria-controls="g-tests">Engineering</button><ul id="g-tests"><li><a href="#tests"><span>08</span>Tests</a></li><li><a href="#power"><span>09</span>Electronics</a></li><li><a href="#review"><span>12</span>Review</a></li></ul></div>
+    <div class="grp"><button aria-expanded="false" aria-controls="g-use">Use</button><ul id="g-use"><li><a href="#use"><span>10</span>In use</a></li><li><a href="#color"><span>11</span>Colors</a></li></ul></div>
+    <div class="grp two-nd"><button aria-expanded="false" aria-controls="g-second">Second design</button><ul id="g-second"><li><a href="#second"><span>13</span>One prompt</a></li><li><a href="#circular"><span>14</span>Circular design</a></li><li><a href="#airflow"><span>15</span>Airflow</a></li></ul></div>
+  </div>
 </div></nav>
 
 <section id="top" class="grid">
@@ -194,7 +202,7 @@
   </div>
 </div></section>
 
-<section id="second" class="grid" data-nav="second"><div class="wrap">
+<section id="second" class="grid"><div class="wrap">
   <div class="head"><p class="mono">13. Another example</p><h2>Same product, no sketch: one written prompt</h2><p>The first design followed a drawing. This one had no picture to look at, only a sentence. The shape is Claude’s own proposal.</p></div>
   <div class="split">
     <div class="stage" id="vSecond" role="img" aria-label="The second electric unicycle: a slim pale grey teardrop shell with a ring-shaped handle and magenta details"><p class="wait">Loading the 3D model…</p><span class="hint">Drag to turn it</span></div>
@@ -215,7 +223,7 @@
     <tr><th>Mass, modeled</th><td>21.5 kg</td><td>22.6 kg</td></tr></tbody></table></div>
 </div></section>
 
-<section id="circular" data-nav="second"><div class="wrap">
+<section id="circular"><div class="wrap">
   <div class="head"><p class="mono">14. Circular design</p><h2>No glue, so everything comes apart</h2><p>Pick a repair. The slider shows only what has to come off, in order, with the part you are after in blue. Tap any part to see what it is made of.</p></div>
   <div class="pick" id="rPick"></div>
   <div class="split">
@@ -233,7 +241,7 @@
   <p class="note"><b>Where it still falls short.</b> The motor takes 14 screws and 2 nuts. A bigger battery does not fit, so an upgrade means better cells in the same size of pack. The movements are an illustration: nobody has taken a real one apart, and seals, screws and doors are untested.</p>
 </div></section>
 
-<section id="airflow" class="grid" data-nav="second"><div class="wrap">
+<section id="airflow" class="grid"><div class="wrap">
   <div class="head"><p class="mono">15. Airflow</p><h2>Is the aerodynamic shape worth it?</h2><p>A little. The prompt asked for it, so a flow simulation checked it. At city speed the rider’s body meets far more air than the machine does.</p></div>
   <div class="pick" id="aPick"></div>
   <div class="split">

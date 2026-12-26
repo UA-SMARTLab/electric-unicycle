@@ -7,6 +7,21 @@ import { secondDesign } from './second.js';
 
 const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 electronics();
+{ // the menu: groups open on click (or hover, see site.css), and the chapter in view is marked
+  const btn = $('menuBtn'), groups = [...document.querySelectorAll('#menu .grp')], links = [...document.querySelectorAll('#menu a')];
+  const shut = () => { groups.forEach(g => g.firstElementChild.setAttribute('aria-expanded', false)); };
+  const all = on => { btn.setAttribute('aria-expanded', on); if (!on) shut(); };
+  const phone = matchMedia('(max-width:860px)'), order = () => groups.forEach(g => { g.firstElementChild.tabIndex = phone.matches ? -1 : 0; }); phone.addEventListener('change', order); order();
+  btn.onclick = () => all(btn.getAttribute('aria-expanded') !== 'true');
+  groups.forEach(g => { const b = g.firstElementChild; b.onclick = () => { const on = b.getAttribute('aria-expanded') !== 'true'; shut(); b.setAttribute('aria-expanded', on); }; });
+  links.forEach(a => a.addEventListener('click', () => { all(false); a.blur(); const m = $('menu'); m.classList.add('gone'); setTimeout(() => m.classList.remove('gone'), 500); }));
+  addEventListener('pointerdown', e => { if (!e.target.closest('nav')) all(false); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; const g = document.activeElement?.closest('.grp'); const open = btn.getAttribute('aria-expanded') === 'true'; all(false); if (open) btn.focus(); else g?.firstElementChild.focus(); });
+  const io = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; let name = 'Chapters';
+    links.forEach(a => { const on = a.hash === '#' + e.target.id; if (on) { a.setAttribute('aria-current', 'true'); name = a.lastChild.textContent; } else a.removeAttribute('aria-current'); });
+    groups.forEach(g => g.classList.toggle('on', !!g.querySelector('[aria-current]'))); $('here').textContent = name; }), { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section').forEach(s => io.observe(s));
+}
 { // the editor recording and its list of steps
   const v = $('editor'), steps = [...$('chap').querySelectorAll('button')]; if (calm) { v.autoplay = false; v.pause(); }
   const mark = () => { let now = steps[0]; steps.forEach(b => { if (v.currentTime >= b.dataset.t - .05) now = b; }); steps.forEach(b => b === now ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current')); };
@@ -287,8 +302,6 @@ async function start() {
   }
   window.__frame = frame; // lets the test script draw single frames
   document.documentElement.classList.add('ready'); requestAnimationFrame(frame);
-
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) document.querySelectorAll('nav a').forEach(a => a.hash === '#' + (e.target.dataset.nav || e.target.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')); }), { rootMargin: '-45% 0px -50% 0px' }); document.querySelectorAll('section').forEach(s => io.observe(s));
 }
 
 // Stress maps from the finite-element results: position, stress as a share of the peak, and movement.
